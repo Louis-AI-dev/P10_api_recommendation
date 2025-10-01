@@ -1,0 +1,11 @@
+# Ignorer les dossiers Git
+.git
+.github
+
+# Ignorer les fichiers temporaires Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Ignorer les fichiers de logs ou locaux
+*.log

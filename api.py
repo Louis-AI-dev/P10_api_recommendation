@@ -6,6 +6,7 @@ from math import floor
 from sklearn.metrics.pairwise import cosine_similarity
 import numpy as np
 from heapq import nlargest
+from joblib import load
 import os
 
 app = FastAPI(title="Recommendation API")
@@ -18,8 +19,9 @@ DATA_DIR = os.path.join(BASE_DIR, "src")
 
 articles = pd.read_pickle(os.path.join(DATA_DIR, "articles_embeddings.pickle"))  # embeddings des articles
 users = pd.read_pickle(os.path.join(DATA_DIR, "users.pickle"))        # DataFrame avec click_article_id
-with open(os.path.join(DATA_DIR, "model_svd.pickle"), "rb") as f:
-    model = pickle.load(f)                                         # modèle collaborative filtering
+
+# Charger le modèle compressé
+model = load(os.path.join(DATA_DIR, "model_svd.joblib"))                                      # modèle collaborative filtering
 
 # -----------------------------
 # Fonctions de recommandation
